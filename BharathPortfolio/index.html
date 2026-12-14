@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bharath A Pawar — MCA student specializing in AI and ML, frontend developer, and award-winning NSS volunteer.">
+    <title>Bharath A Pawar | Portfolio</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    color-scheme: dark;
+    --bg: #0b0e13;
+    --surface: #11161e;
+    --surface-raised: #161d26;
+    --text: #f2f4f7;
+    --muted: #a0a9b5;
+    --faint: #6f7b89;
+    --line: rgba(223, 233, 244, .12);
+    --accent: #b7f36b;
+    --accent-ink: #12200a;
+    --blue: #91c5ff;
+    --max: 1120px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', Arial, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+.site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(11, 14, 19, .88); backdrop-filter: blur(16px); }
+.nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font: 800 18px 'Manrope', sans-serif; letter-spacing: -.7px; text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav ul { display: flex; align-items: center; gap: 30px; list-style: none; }
+.nav li a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
+.nav li a:hover, .nav li a.active { color: var(--accent); }
+.hero { min-height: 620px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 60px; padding-top: 72px; padding-bottom: 82px; }
+.eyebrow { color: var(--accent); font: 500 11px 'DM Mono', monospace; letter-spacing: 1.7px; text-transform: uppercase; }
+.hero h1 { max-width: 700px; margin-top: 18px; font: 800 clamp(44px, 6vw, 72px)/1.08 'Manrope', sans-serif; letter-spacing: -4px; }
+.hero h1 span { color: var(--accent); }
+.hero-role { min-height: 34px; margin-top: 17px; color: var(--blue); font: 500 17px 'DM Mono', monospace; }
+.cursor { margin-left: 4px; color: var(--accent); animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+.hero-intro { max-width: 580px; margin-top: 20px; color: var(--muted); font-size: 16px; }
+.buttons, .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 27px; }
+.btn { min-height: 45px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 17px; border: 1px solid var(--line); border-radius: 5px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform .2s, border-color .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+.btn-primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: #c7ff82; }
+.btn-outline { background: rgba(255,255,255,.025); color: var(--text); }
+.hero-card { position: relative; min-height: 350px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; background: radial-gradient(ellipse at 50% 48%, rgba(183,243,107,.11), transparent 54%), var(--surface); }
+.hero-card::before, .hero-card::after { position: absolute; width: 1px; height: 100%; background: var(--line); content: ''; }
+.hero-card::after { transform: rotate(45deg) scale(1.5); opacity: .35; }
+.hero-orbit { position: absolute; width: 250px; height: 250px; border: 1px solid rgba(183,243,107,.2); border-radius: 50%; }
+.orbit-two { width: 315px; height: 315px; border-color: rgba(145,197,255,.12); }
+.profile-photo { z-index: 1; width: 176px; height: 176px; object-fit: cover; object-position: center 24%; border: 2px solid rgba(183,243,107,.6); border-radius: 50%; background: #fff; box-shadow: 0 0 45px rgba(183,243,107,.12); }
+.card-label, .card-title, .card-note { z-index: 1; }
+.card-label { margin-top: 23px; color: var(--faint); font: 10px 'DM Mono', monospace; letter-spacing: 1.2px; text-transform: uppercase; }
+.card-title { margin-top: 4px; font: 700 17px 'Manrope', sans-serif; }
+.card-note { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.section { padding-top: 105px; padding-bottom: 105px; }
+.section-heading { max-width: 680px; margin-bottom: 42px; }
+.section-heading h2, .nss-intro h2, .contact-section h2 { margin-top: 11px; font: 800 clamp(32px, 4vw, 46px)/1.15 'Manrope', sans-serif; letter-spacing: -2px; }
+.section-description { margin-top: 12px; color: var(--muted); }
+.about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; }
+.about-lead { max-width: 420px; color: var(--text); font: 600 22px/1.5 'Manrope', sans-serif; }
+.about-copy { color: var(--muted); font-size: 14px; }
+.about-copy p + p { margin-top: 15px; }
+.quick-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 55px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.quick-facts div { display: flex; flex-direction: column; gap: 3px; padding: 22px 20px; border-right: 1px solid var(--line); }
+.quick-facts div:first-child { padding-left: 0; }
+.quick-facts div:last-child { border: 0; }
+.quick-facts strong { color: var(--accent); font: 700 19px 'Manrope', sans-serif; }
+.quick-facts span { color: var(--muted); font-size: 12px; }
+.section-soft { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #0e1218; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.info-card, .project { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.info-card { min-height: 225px; padding: 25px; }
+.card-number, .project-index { color: var(--faint); font: 10px 'DM Mono', monospace; letter-spacing: .7px; }
+.info-card h3, .project h3, .nss-details h3 { margin-top: 18px; font: 700 17px 'Manrope', sans-serif; }
+.info-card p, .project p { margin-top: 9px; color: var(--muted); font-size: 13px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+.tags span { padding: 4px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); font: 10px 'DM Mono', monospace; }
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+.project { min-height: 230px; padding: 24px; transition: border-color .2s, transform .2s; }
+.project:hover { transform: translateY(-3px); border-color: rgba(183,243,107,.48); }
+.project-top { display: flex; align-items: center; justify-content: space-between; }
+.project-icon { color: var(--accent); font-size: 22px; }
+.project h3 { margin-top: 21px; }
+.nss-section { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(115deg, #11171e, #0e1318); }
+.nss-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 75px; }
+.nss-intro > p:not(.eyebrow) { margin-top: 18px; color: var(--muted); font-size: 14px; }
+.award { display: flex; align-items: center; gap: 13px; margin-top: 27px; padding: 15px; border: 1px solid rgba(183,243,107,.3); border-radius: 5px; background: rgba(183,243,107,.055); }
+.award > span { color: var(--accent); font-size: 22px; }
+.award div { display: flex; flex-direction: column; }
+.award strong { font-size: 13px; }
+.award small { color: var(--muted); font-size: 11px; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.stat { display: flex; flex-direction: column; }
+.stat strong { color: var(--accent); font: 800 36px 'Manrope', sans-serif; letter-spacing: -2px; }
+.stat span { color: var(--muted); font-size: 11px; line-height: 1.4; }
+.nss-details h3 { margin-top: 25px; }
+.nss-list { margin: 12px 0 0; padding-left: 19px; color: var(--muted); font-size: 13px; }
+.nss-list li { padding: 5px 0 5px 3px; }
+.nss-list li::marker { color: var(--accent); }
+.nss-footnote { margin-top: 15px; color: var(--faint); font-size: 12px; }
+.contact-section { text-align: center; }
+.contact-section > p:not(.eyebrow) { max-width: 570px; margin: 16px auto 0; color: var(--muted); font-size: 14px; }
+.contact-actions { justify-content: center; }
+footer { border-top: 1px solid var(--line); }
+.footer-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-inner .brand { font-size: 15px; }
+.footer-inner p { color: var(--faint); font-size: 11px; }
+.reveal { opacity: 0; filter: blur(4px); transform: translateY(24px) scale(.985); transition: opacity .7s cubic-bezier(.2,.75,.2,1), transform .7s cubic-bezier(.2,.75,.2,1), filter .7s ease; transition-delay: var(--reveal-delay, 0ms); }
+.reveal.is-visible { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+@media (max-width: 760px) {
+    .container { width: min(100% - 36px, var(--max)); }
+    .nav { min-height: 68px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+    .nav ul { gap: 16px; overflow-x: auto; max-width: 100%; }
+    .nav li a { font-size: 12px; white-space: nowrap; }
+    .hero { min-height: unset; grid-template-columns: 1fr; gap: 38px; padding-top: 77px; padding-bottom: 65px; }
+    .hero h1 { letter-spacing: -2.5px; }
+    .hero-card { min-height: 280px; }
+    .section { padding-top: 75px; padding-bottom: 75px; }
+    .about-grid, .nss-layout { grid-template-columns: 1fr; gap: 27px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .info-card { min-height: unset; }
+    .nss-layout { gap: 40px; }
+}
+@media (max-width: 500px) {
+    .container { width: calc(100% - 32px); }
+    .nav { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .nav ul { width: 100%; padding-bottom: 3px; }
+    .hero h1 { font-size: 43px; }
+    .hero-intro { font-size: 14px; }
+    .buttons { gap: 8px; }
+    .btn { padding: 0 12px; font-size: 12px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project { min-height: unset; }
+    .quick-facts { grid-template-columns: 1fr; }
+    .quick-facts div, .quick-facts div:first-child { padding: 14px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .quick-facts div:last-child { border-bottom: 0; }
+    .stat-row { gap: 8px; }
+    .stat strong { font-size: 30px; }
+    .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-top: 17px; padding-bottom: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; filter: none; transform: none; transition: none; }
+}
+
+/* Motion details */
+.hero-card { isolation: isolate; animation: card-arrive .9s cubic-bezier(.2,.75,.2,1) both; }
+.hero-card::before { z-index: -1; animation: glow-drift 9s ease-in-out infinite alternate; }
+.hero-card::after { z-index: -1; animation: line-drift 16s linear infinite; }
+.hero-orbit { animation: orbit-pulse 6s ease-in-out infinite alternate; }
+.orbit-two { animation-delay: -2.5s; }
+.monogram { animation: float 4.5s ease-in-out infinite; box-shadow: 0 0 45px rgba(183,243,107,.08); }
+.hero-copy > * { animation: rise-in .65s both; }
+.hero-copy > *:nth-child(2) { animation-delay: .08s; }
+.hero-copy > *:nth-child(3) { animation-delay: .16s; }
+.hero-copy > *:nth-child(4) { animation-delay: .24s; }
+.hero-copy > *:nth-child(5) { animation-delay: .32s; }
+.project, .info-card { transition: border-color .25s, transform .3s cubic-bezier(.2,.75,.2,1), box-shadow .3s; }
+.project:hover, .info-card:hover { transform: translateY(-5px); box-shadow: 0 14px 35px rgba(0,0,0,.2); }
+.tags span { transition: color .2s, border-color .2s, background .2s; }
+.project:hover .tags span, .info-card:hover .tags span { border-color: rgba(183,243,107,.3); }
+.btn { position: relative; overflow: hidden; }
+.btn::after { position: absolute; top: -80%; left: -55%; width: 35%; height: 260%; content: ''; background: rgba(255,255,255,.18); transform: rotate(25deg); transition: left .55s ease; }
+.btn:hover::after { left: 125%; }
+.award { transition: transform .25s ease, background .25s ease; }
+.award:hover { transform: translateY(-3px); background: rgba(183,243,107,.1); }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes orbit-pulse { from { transform: scale(.96); opacity: .55; } to { transform: scale(1.04); opacity: 1; } }
+@keyframes glow-drift { from { transform: translateX(-30px); opacity: .45; } to { transform: translateX(30px); opacity: .9; } }
+@keyframes line-drift { from { transform: rotate(35deg) scale(1.5); } to { transform: rotate(395deg) scale(1.5); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes card-arrive { from { opacity: 0; transform: scale(.96) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+    .hero-card, .hero-card::before, .hero-card::after, .hero-orbit, .monogram, .hero-copy > *, .btn::after { animation: none !important; }
+}
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#home">Bharath <span>Pawar</span></a>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#nss">NSS</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <section class="hero container" id="home">
+        <div class="hero-copy">
+            <p class="eyebrow">MCA · Artificial Intelligence &amp; Machine Learning</p>
+            <h1>Hi, I’m <span>Bharath A Pawar</span></h1>
+            <p class="hero-role" aria-label="MCA student, AI and ML enthusiast, frontend developer"><span id="typed-role">MCA Student · AI &amp; ML</span><span class="cursor" aria-hidden="true">|</span></p>
+            <p class="hero-intro">I’m pursuing my MCA at Presidency University and building a strong foundation in technology through hands-on frontend projects, continuous learning, and community service.</p>
+            <div class="buttons">
+                <a href="#projects" class="btn btn-primary">Explore my work <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/bharathpawar5678-source" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+                <a href="https://www.linkedin.com/in/bharath-pawar-68b1a0250" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+                <a href="resume.pdf" download class="btn btn-outline">Download résumé</a>
+            </div>
+        </div>
+        <div class="hero-card" aria-label="Profile highlights">
+            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+            <img class="profile-photo" src="images/profile.JPG" alt="Portrait of Bharath A Pawar">
+            <p class="card-label">Curious by nature</p>
+            <p class="card-title">Building with purpose.</p>
+            <p class="card-note">Technology · Learning · Service</p>
+        </div>
+    </section>
+    <section id="about" class="section container">
+        <div class="section-heading"><p class="eyebrow">A little about me</p><h2>Technology with a human touch.</h2></div>
+        <div class="about-grid">
+            <p class="about-lead">I’m a postgraduate student who enjoys turning ideas into useful, approachable digital experiences.</p>
+            <div class="about-copy">
+                <p>I’m pursuing a Master of Computer Applications at Presidency University, specializing in Artificial Intelligence and Machine Learning. I’m growing my technical skills through coursework and practical projects, with a particular interest in frontend development and AI-driven solutions.</p>
+                <p>My time with the National Service Scheme shaped the way I work: with curiosity, responsibility, and respect for the people around me. I enjoy collaborating, learning from new experiences, and contributing to my community.</p>
+            </div>
+        </div>
+        <div class="quick-facts"><div><strong>MCA</strong><span>Presidency University</span></div><div><strong>AI &amp; ML</strong><span>Area of specialization</span></div><div><strong>NSS</strong><span>Best Outgoing Volunteer</span></div></div>
+    </section>
+    <section id="skills" class="section section-soft">
+        <div class="container"><div class="section-heading"><p class="eyebrow">What I’m building with</p><h2>Skills &amp; experience</h2></div>
+            <div class="skills-grid">
+                <article class="info-card"><span class="card-number">01</span><h3>Frontend development</h3><p>Hands-on internship experience creating responsive, interactive web projects.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+                <article class="info-card"><span class="card-number">02</span><h3>Tools &amp; workflow</h3><p>Comfortable working with the tools used to build, edit, and share web projects.</p><div class="tags"><span>VS Code</span><span>GitHub</span><span>Live Server</span></div></article>
+                <article class="info-card"><span class="card-number">03</span><h3>People skills</h3><p>Developed through NSS camps, volunteering, and working with diverse teams.</p><div class="tags"><span>Leadership</span><span>Teamwork</span><span>Communication</span></div></article>
+            </div>
+        </div>
+    </section>
+    <section id="projects" class="section container">
+        <div class="section-heading"><p class="eyebrow">Selected practice projects</p><h2>Things I’ve made.</h2><p class="section-description">A selection of frontend projects built during my development journey.</p></div>
+        <div class="projects-grid">
+            <article class="project"><div class="project-top"><span class="project-icon">▦</span><span class="project-index">01 / WEB</span></div><h3>Image Gallery</h3><p>An interactive gallery with slideshow, favorites, download controls, and a glass-inspired interface.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+            <article class="project"><div class="project-top"><span class="project-icon">＋</span><span class="project-index">02 / WEB</span></div><h3>Calculator</h3><p>A functional calculator with keyboard support and a clean, easy-to-use interface.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+            <article class="project"><div class="project-top"><span class="project-icon">♫</span><span class="project-index">03 / WEB</span></div><h3>Music Player</h3><p>A music player featuring playback controls, track navigation, and playlist features.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+            <article class="project"><div class="project-top"><span class="project-icon">↗</span><span class="project-index">04 / WEB</span></div><h3>Personal Portfolio</h3><p>A personal website to share my background, projects, skills, and community involvement.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+        </div>
+    </section>
+    <section id="nss" class="section nss-section">
+        <div class="container nss-layout">
+            <div class="nss-intro"><p class="eyebrow">Service &amp; leadership</p><h2>Learning by serving.</h2><p>My NSS journey gave me opportunities to learn, lead, and work alongside communities and volunteers from different backgrounds.</p><div class="award"><span aria-hidden="true">✦</span><div><strong>Best Outgoing NSS Volunteer</strong><small>Recognized at my college Annual Day</small></div></div></div>
+            <div class="nss-details">
+                <div class="stat-row"><div class="stat"><strong>3</strong><span>Annual NSS camps</span></div><div class="stat"><strong>3</strong><span>State-level camps</span></div><div class="stat"><strong>2</strong><span>National Integration Camps</span></div></div>
+                <h3>Service and camp experience</h3>
+                <ul class="nss-list">
+                    <li>Yuva Aapda Mitra disaster-management camp and land-adventure camps, including Kausani, Uttarakhand.</li>
+                    <li>Blood-donation drives and community health and eye check-up camps.</li>
+                    <li>AIDS awareness, social-awareness programmes, and the Yuva Connect Programme.</li>
+                    <li>Community development work, including checkdam construction.</li>
+                </ul>
+                <p class="nss-footnote">These experiences strengthened my leadership, teamwork, communication, coordination, and sense of social responsibility.</p>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="section container contact-section">
+        <p class="eyebrow">Get in touch</p><h2>Let’s connect.</h2><p>I’m always glad to connect with people who care about technology, learning, and making a positive impact.</p>
+        <div class="contact-actions"><a class="btn btn-primary" href="mailto:bharathpawar15@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="https://www.linkedin.com/in/bharath-pawar-68b1a0250" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div>
+    </section>
+</main>
+<footer><div class="container footer-inner"><a class="brand" href="#home">Bharath <span>Pawar</span></a><p>Built with curiosity and a little JavaScript.</p><p>© <span id="year">2026</span> Bharath A Pawar</p></div></footer>
+<script>
+const roleNode = document.querySelector("#typed-role");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const roles = ["MCA Student · AI & ML", "Frontend Developer", "NSS Volunteer"];
+
+if (roleNode && !prefersReducedMotion) {
+    let roleIndex = 0;
+    let characterIndex = roles[0].length;
+    let deleting = true;
+
+    function typeRole() {
+        const currentRole = roles[roleIndex];
+        characterIndex += deleting ? -1 : 1;
+        roleNode.textContent = currentRole.slice(0, characterIndex);
+        let delay = deleting ? 45 : 85;
+        if (deleting && characterIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            delay = 350;
+        } else if (!deleting && characterIndex === roles[roleIndex].length) {
+            deleting = true;
+            delay = 1500;
+        }
+        window.setTimeout(typeRole, delay);
+    }
+    window.setTimeout(typeRole, 1500);
+}
+
+// Reveal section content as it enters the viewport, with a short stagger per group.
+const revealSelector = [
+    ".section-heading > *",
+    ".about-grid > *",
+    ".quick-facts > *",
+    ".skills-grid > *",
+    ".projects-grid > *",
+    ".nss-intro > *",
+    ".nss-details > *",
+    ".contact-section > *"
+].join(", ");
+const revealItems = document.querySelectorAll(revealSelector);
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+    revealItems.forEach(item => {
+        const siblings = Array.from(item.parentElement.children).filter(child => child.matches(revealSelector));
+        const stagger = Math.min(siblings.indexOf(item), 5) * 90;
+        item.style.setProperty("--reveal-delay", `${stagger}ms`);
+        item.classList.add("reveal");
+        revealObserver.observe(item);
+    });
+} else {
+    revealItems.forEach(item => item.classList.add("is-visible"));
+}
+
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".nav a[href^='#']");
+if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(link => {
+                const active = link.getAttribute("href") === `#${entry.target.id}`;
+                link.classList.toggle("active", active);
+                if (active) link.setAttribute("aria-current", "location");
+                else link.removeAttribute("aria-current");
+            });
+        });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach(section => sectionObserver.observe(section));
+}
+
+const yearNode = document.querySelector("#year");
+if (yearNode) yearNode.textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+
